@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('찾을 수 없는 페이지')}"></head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('찾을 수 없는 페이지')}"></nav>
+
+<div style="text-align: center; padding: 50px;">
+    <h1 style="color: #6c757d;">🔍 404</h1>
+    <h2>페이지를 찾을 수 없습니다</h2>
+
+    <p th:if="${errorMessage}" th:text="${errorMessage}"></p>
+    <p th:unless="${errorMessage}">요청하신 페이지가 존재하지 않거나 삭제되었습니다.</p>
+
+    <p>
+        <a th:href="@{/reviews}">리뷰 목록으로 이동</a>
+    </p>
+</div>
+</body>
+</html>

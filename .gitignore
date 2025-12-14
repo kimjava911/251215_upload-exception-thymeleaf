@@ -38,3 +38,6 @@ out/
 
 ### Profile ###
 *-dev.*
+
+### Files ###
+uploads/*

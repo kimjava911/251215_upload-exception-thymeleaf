@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<nav th:fragment="nav(pageName)">
+    <h1 th:text="${pageName}">페이지명</h1>
+    <ul>
+        <li><a th:href="@{/}">홈</a></li>
+        <li><a th:href="@{/reviews}">리뷰</a></li>
+    </ul>
+    <hr>
+</nav>
+</html>

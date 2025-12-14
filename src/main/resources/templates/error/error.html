@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>오류 발생</title>
+</head>
+<body>
+<div style="text-align: center; padding: 50px;">
+    <h1 style="color: #dc3545;">⚠️ 오류가 발생했습니다</h1>
+
+    <p style="font-size: 1.2em; color: #333;" th:text="${errorMessage}">에러 메시지</p>
+
+    <p th:if="${errorDetail}" style="color: #666;" th:text="${errorDetail}"></p>
+
+    <hr style="margin: 30px 0;">
+
+    <p>
+        <a href="javascript:history.back()">이전 페이지로</a>
+        &nbsp;|&nbsp;
+        <a th:href="@{/reviews}">리뷰 목록으로</a>
+    </p>
+</div>
+</body>
+</html>

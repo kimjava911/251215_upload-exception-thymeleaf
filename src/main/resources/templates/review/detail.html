@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${pageName} + ' - ' + ${review.title})}"></head>
+<body>
+<nav th:replace="~{fragments/nav :: nav(${pageName})}"></nav>
+
+<p th:if="${message}" style="color: green; font-weight: bold;" th:text="${message}"></p>
+
+<h2 th:text="${review.title}">리뷰 제목</h2>
+
+<p>
+    <div class="d-flex justify-content-start">
+        <div class="pe-1">평점:</div>
+        <div class="d-flex justify-content-start">
+            <span th:each="i : ${#numbers.sequence(1, review.rating)}">★</span>
+            <span th:each="i : ${#numbers.sequence(review.rating + 1, 5)}">☆</span>
+        </div>
+        <div class="ps-1">(<span th:text="${review.rating}">0</span>/5)</div>
+    </div>
+</p>
+
+<p th:if="${review.imageUrl}">
+    <img th:src="${review.imageUrl}"
+         alt="리뷰 이미지"
+         style="max-width: 500px; max-height: 500px;">
+</p>
+
+<div style="white-space: pre-wrap; background: #f5f5f5; padding: 15px; margin: 10px 0;"
+     th:text="${review.content}">
+    리뷰 내용
+</div>
+
+<p style="color: #666;">
+    작성일: <span th:text="${review.createdAt}">2024-01-01</span>
+</p>
+
+<hr>
+
+<p>
+    <a th:href="@{/reviews/{id}/edit(id=${review.id})}">수정</a>
+    <form th:action="@{/reviews/{id}/delete(id=${review.id})}"
+          method="post" style="display: inline;"
+          onsubmit="return confirm('정말 삭제하시겠습니까?');">
+        <button type="submit">삭제</button>
+    </form>
+    <a th:href="@{/reviews}">목록으로</a>
+</p>
+
+</body>
+</html>

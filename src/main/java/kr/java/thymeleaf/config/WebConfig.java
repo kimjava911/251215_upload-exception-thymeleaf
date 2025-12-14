@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 @Configuration
@@ -19,11 +20,15 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        if (storageType.equals("local")) {
-            String absolutePath = Paths.get(uploadDir).toAbsolutePath().normalize().toString();
+        if ("local".equals(storageType)) {
+            Path path = Paths.get(uploadDir);
 
-            registry.addResourceHandler("/file/**")  // URL 패턴
-                    .addResourceLocations("file:" + absolutePath + "/")  // 실제 디렉토리
+            String absolutePath = path.isAbsolute()
+                    ? path.normalize().toString()
+                    : path.toAbsolutePath().normalize().toString();
+
+            registry.addResourceHandler("/files/**")
+                    .addResourceLocations("file:" + absolutePath + "/")
                     .setCachePeriod(3600);
         }
     }

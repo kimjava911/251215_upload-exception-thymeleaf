@@ -34,7 +34,7 @@ spring:
 
 aws:
   s3:
-    bucket: my-bucket
+    bucket: {}
 
 file:
   storage:
